@@ -8,12 +8,13 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { useAccount, useReadContracts, useWatchContractEvent } from "wagmi";
 import { abi } from "@/lib/abi/abiChainmail";
+import { useListingById } from "@/lib/hooks/useListingById";
 
 const ViewDispute = () => {
   const params = useParams();
   const chainmail = useChainmail();
   const account = useAccount();
-  const [listing, setListing] = useState<ListingData | undefined>(undefined);
+  const listing = useListingById(chainmail?.activeListings, params.id);
   const [voteStatus, setVoteStatus] = useState<boolean>(false); // [1
   const [dispute, setDispute] = useState<DisputeData>({
     listingId: BigInt(0),
@@ -69,13 +70,6 @@ const ViewDispute = () => {
       setVoteStatus(disputeResponse[1].result as boolean); // [2
     }
   }, [disputeResponse, disputeLoading, disputeError]);
-
-  useEffect(() => {
-    const foundListing = chainmail?.activeListings?.find(
-      (listing) => `${listing.id}` === params.id
-    );
-    setListing(foundListing); // Set the found listing as state
-  }, [chainmail?.activeListings, params.id]);
 
   return (
     listing && ( // If listing is not undefined
