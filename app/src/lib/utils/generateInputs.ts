@@ -23,8 +23,8 @@ type InputGenerationArgs = {
   maxBodyLength?: number; // Max length of the email body after shaPrecomputeSelector including padding
 };
 
-function charArrayToString(charArray: any) {
-  return String.fromCharCode(...charArray);
+function charArrayToString(charArray: readonly string[]) {
+  return charArray.map((char) => String.fromCharCode(Number(char))).join("");
 }
 
 export async function generateEmailVerifierInputs(rawEmail: Buffer | string) {
