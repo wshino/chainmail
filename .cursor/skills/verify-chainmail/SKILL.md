@@ -29,8 +29,6 @@ curl -fsS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:5199/src/main.tsx
 ! grep -q 'could not be resolved' /tmp/verify-chainmail/dev.log
 ```
 
-The first two commands exit 0 when the HTML and entry module are served. The third fails when Vite reports an unresolved import in the log.
-
 ## Drive
 
 Drive the mapped feature with the HTTP commands in `features/`. The helper runs launch, doctor, one drive, evidence capture, and cleanup in one shot:
@@ -58,7 +56,7 @@ kill "$DEV_PID"
 wait "$DEV_PID" 2>/dev/null || true
 ```
 
-The helper does this itself. Remove only scratch state you created, never the evidence directory.
+Remove only scratch state you created, never the evidence directory.
 
 ## Helpers
 
