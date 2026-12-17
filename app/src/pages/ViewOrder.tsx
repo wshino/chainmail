@@ -20,13 +20,14 @@ import {
 } from "wagmi";
 import { convertStringToHex } from "@/lib/utils/utils";
 import { useNavigate } from "react-router-dom";
+import { useListingById } from "@/lib/hooks/useListingById";
 
 const ViewOrder = () => {
   const params = useParams();
   const navigate = useNavigate();
   const { data: hash, error, isPending, writeContract } = useWriteContract();
   const chainmail = useChainmail();
-  const [listing, setListing] = useState<ListingData | undefined>(undefined);
+  const listing = useListingById(chainmail?.buyersListings, params.id);
   const [isOpen, setIsOpen] = useState(false);
   const [pgpPrivateKey, setPgpPrivateKey] = useState<string>("");
   const [disputeDescription, setDisputeDescription] = useState<string>("");
@@ -52,20 +53,15 @@ const ViewOrder = () => {
   };
 
   useEffect(() => {
-    const foundListing = chainmail?.buyersListings?.find(
-      (listing) => `${listing.id}` === params.id
-    );
-    setListing(foundListing); // Set the found listing as state
-
     const pgpKeyPairMap = localStorage.getItem("pgpKeyPairMap") || "{}";
 
-    if (foundListing) {
-      const pgpKeyPair = JSON.parse(pgpKeyPairMap)[Number(foundListing.id)];
+    if (listing) {
+      const pgpKeyPair = JSON.parse(pgpKeyPairMap)[Number(listing.id)];
       if (pgpKeyPair) {
         setPgpPrivateKey(pgpKeyPair.privateKey);
       }
     }
-  }, [chainmail?.buyersListings, params.id]);
+  }, [listing]);
 
   const {
     isLoading: isConfirming,
