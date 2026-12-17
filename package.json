@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "node scripts/check-listing-lookup.mjs"
+    "test": "node scripts/check-undeclared-imports.mjs && node scripts/check-type-escapes.mjs && node scripts/check-listing-lookup.mjs"
   },
   "keywords": [],
   "author": "",

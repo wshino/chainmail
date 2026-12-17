@@ -19,7 +19,7 @@ function ListingInformation({ listing }: ListingInformationProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   // Custom replacer function to handle BigInt serialization
-  const bigintReplacer = (key: string, value: any) => {
+  const bigintReplacer = (_key: string, value: unknown) => {
     return typeof value === "bigint" ? value.toString() : value;
   };
 
