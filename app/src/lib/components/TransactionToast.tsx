@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { toast, ToastContainer, ToastOptions } from "react-toastify";
+import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { BaseError } from "wagmi";
 
@@ -26,7 +26,7 @@ const TransactionToast = ({
           type: "success",
           autoClose: 3000,
           hideProgressBar: true,
-        } as ToastOptions);
+        });
       }
     };
 
