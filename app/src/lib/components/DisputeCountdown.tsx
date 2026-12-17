@@ -1,4 +1,4 @@
-import Countdown, { zeroPad } from "react-countdown";
+import Countdown, { zeroPad, type CountdownRenderProps } from "react-countdown";
 import { useChainmail } from "../context/ChainmailContext";
 
 interface CountdownTimerProps {
@@ -26,7 +26,12 @@ const DisputeCountdown: React.FC<CountdownTimerProps> = ({ createdAt }) => {
     return <span>Loading...</span>;
   }
 
-  const renderer = ({ days, hours, minutes, seconds, completed }: any) => {
+  const renderer = ({
+    hours,
+    minutes,
+    seconds,
+    completed,
+  }: CountdownRenderProps) => {
     if (completed) {
       return <span className="text-text1 font-bold text-3xl">Expired</span>;
     } else if (hours > 0) {

@@ -1,10 +1,11 @@
 import React, { useEffect } from "react";
-import { toast, ToastContainer, ToastOptions } from "react-toastify";
+import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { BaseError } from "wagmi";
 
 type TransactionToastProps = {
   isConfirmed: boolean;
-  error: any;
+  error: Error | null;
   hash: `0x${string}` | undefined;
   isConfirming: boolean;
 };
@@ -15,17 +16,17 @@ const TransactionToast = ({
   hash,
   isConfirming,
 }: TransactionToastProps) => {
-  const toastId = React.useRef(null);
+  const toastId = React.useRef<ReturnType<typeof toast.info> | null>(null);
   useEffect(() => {
     const handleClick = () => {
-      if (hash) {
+      if (hash && toastId.current !== null) {
         navigator.clipboard.writeText(hash);
         toast.update(toastId.current, {
           render: "Hash copied to clipboard!",
-          type: toast.TYPE.SUCCESS,
+          type: "success",
           autoClose: 3000,
           hideProgressBar: true,
-        } as ToastOptions);
+        });
       }
     };
 
@@ -40,8 +41,9 @@ const TransactionToast = ({
     if (isConfirmed) {
       toast.success("Transaction Confirmed");
     } else if (error) {
-      //@ts-ignore
-      toast.error((error as BaseError).shortMessage);
+      toast.error(
+        error instanceof BaseError ? error.shortMessage : error.message
+      );
     } else if (hash) {
       submission();
     }

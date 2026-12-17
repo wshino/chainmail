@@ -1,6 +1,7 @@
 import localforage from "localforage";
 import * as snarkjs from "snarkjs";
 import { downloadWithRetries } from "@/lib/utils/utils";
+import type { IMailSaleCircuitInputs } from "@/lib/utils/generateInputs";
 
 const CIRCUIT_NAME = "chainmail";
 const zkeySuffix = ["b", "c", "d", "e", "f", "g", "h", "i", "j", "k"];
@@ -67,7 +68,9 @@ export async function downloadProofFiles(
     });
 }
 
-export const generateWitnessAndProve = async (circuitInputs: any) => {
+export const generateWitnessAndProve = async (
+  circuitInputs: IMailSaleCircuitInputs
+) => {
   await downloadProofFiles("/", CIRCUIT_NAME, () => {
     console.log("Proof files downloaded");
   });
