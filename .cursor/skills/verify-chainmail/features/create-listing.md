@@ -7,11 +7,7 @@
 
 Open `http://127.0.0.1:5199/create-listing`, connect a wallet, upload an `.eml` file, then submit the listing.
 
-## Driving it with curl
-
-```bash
-curl -fsS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:5199/create-listing
-```
+## Driving it
 
 The route returns the SPA shell. Generating a real proof and submitting a listing needs a browser wallet, a deployed contract address, and `chainmail.wasm` / zkey files under `app/public/`.
 

@@ -7,57 +7,23 @@ description: "Launch the Chainmail Vite React app, check the dev server is healt
 
 The primary surface is the Vite React app in `app/`. The circuit and Foundry folders are not driven here.
 
-## Launch
+## Run
 
-Install dependencies once per checkout, then start Vite on an isolated port:
-
-```bash
-cd app && yarn install --frozen-lockfile
-cd app && yarn dev --host 127.0.0.1 --port 5199 > /tmp/verify-chainmail/dev.log 2>&1 &
-DEV_PID=$!
-```
-
-Ready means `/tmp/verify-chainmail/dev.log` contains `ready in` and `curl -fsS http://127.0.0.1:5199/` returns HTTP 200. Teardown kills only `$DEV_PID`; never `pkill` by process name.
-
-## Doctor
-
-Run before driving when anything looks off:
+From the repository root, run the helper with an optional port (default `5199`):
 
 ```bash
-curl -fsS http://127.0.0.1:5199/ | grep -q '<title>Chainmail</title>'
-curl -fsS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:5199/src/main.tsx
-! grep -q 'could not be resolved' /tmp/verify-chainmail/dev.log
+.cursor/skills/verify-chainmail/scripts/drive.sh [port]
 ```
 
-## Drive
+The helper owns dependency install, Vite launch on `127.0.0.1`, readiness and doctor checks, the app-shell drive, evidence capture, and teardown of its own PID. It prints the evidence directory under `/tmp/verify-chainmail/`; keep that directory.
 
-Drive the mapped feature with the HTTP commands in `features/`. The helper runs launch, doctor, one drive, evidence capture, and cleanup in one shot:
+## What is drivable
 
-```bash
-.cursor/skills/verify-chainmail/scripts/drive.sh
-```
+Without a deployed contract only the app shell and module transforms are drivable. See `features/README.md` for the route map and the feature docs for preconditions and gotchas.
 
-## Evidence
+## Gotchas
 
-Every run writes to `/tmp/verify-chainmail/<UTC timestamp>/`:
-
-- `index.html` — HTML served for `/`
-- `status.txt` — HTTP status codes for `/`, `/src/main.tsx`, and `/create-listing`
-- `module.js` — transformed `decodePublicSignals.ts` module
-- `dev.log` — Vite server log
-- `commands.txt` — commands that produced the above
-
-Proof standards: the dev log must show no unresolved-import error, `/` must return the app shell, and the transformed module must be served as JavaScript. Cleanup keeps this directory.
-
-## Cleanup
-
-```bash
-kill "$DEV_PID"
-wait "$DEV_PID" 2>/dev/null || true
-```
-
-Remove only scratch state you created, never the evidence directory.
-
-## Helpers
-
-`scripts/drive.sh` is executable and takes an optional port (default `5199`). Run it from the repository root.
+- A missing direct dependency shows up in the Vite log as `could not be resolved` even when `/` returns 200; the helper fails on it.
+- The browser needs a wallet and a deployed contract for live listing data; the shell and module transforms do not.
+- Do not read `.env*` files during verification; report missing contract configuration instead.
+- `app/public/` artifacts are ignored by git and absent in a fresh checkout.
