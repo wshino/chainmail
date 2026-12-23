@@ -9,7 +9,7 @@ const Header = () => {
           <img
             src="/chainmail_wordmark.png"
             alt="Chainmail"
-            className="h-10 w-auto mx-auto" // Adjust height and width as needed
+            className="h-10 w-auto mx-auto"
           />
         </Link>
       </div>

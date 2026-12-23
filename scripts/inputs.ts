@@ -24,8 +24,10 @@ export type IMailSaleCircuitInputs = {
 type InputGenerationArgs = {
   ignoreBodyHashCheck?: boolean;
   shaPrecomputeSelector?: string;
-  maxHeadersLength?: number; // Max length of the email header including padding
-  maxBodyLength?: number; // Max length of the email body after shaPrecomputeSelector including padding
+  // Max length of the email header including padding
+  maxHeadersLength?: number;
+  // Max length of the email body after shaPrecomputeSelector including padding
+  maxBodyLength?: number;
 };
 
 function charArrayToString(charArray: any) {
@@ -55,17 +57,13 @@ export async function generateExampleVerifierCircuitInputs(
 ): Promise<IMailSaleCircuitInputs> {
   const emailVerifierInputs = await generateEmailVerifierInputs(email);
 
-  //Get the from email index
   const fromIndex = charArrayToString(emailVerifierInputs.emailHeader).indexOf(
     "from:"
   );
 
-  //Get the subject index
   const rawSubjectIndex = charArrayToString(
     emailVerifierInputs.emailHeader
   ).indexOf("subject:");
-
-  // console.log(emailVerifierInputs.emailHeader);
 
   const bodyHashIndex =
     charArrayToString(emailVerifierInputs.emailHeader).indexOf("bh=") + 3;
@@ -81,8 +79,6 @@ export async function generateExampleVerifierCircuitInputs(
     ) + 1;
 
   console.log("From Email Index:", fromEmailIndex);
-
-  // console.log(charArrayToString(emailVerifierInputs.emailHeader));
 
   const address = bytesToBigInt(fromHex(ethereumAddress)).toString();
 
@@ -103,15 +99,11 @@ export async function generateExampleVerifierCircuitInputs(
 
   const ethereumAddress = "0xaf624715303fcdec70e915B6E8c102428f657560";
 
-  //   console.log(rawEmail);
-
   const circuitInputs = await generateExampleVerifierCircuitInputs(
     Buffer.from(rawEmail),
     ethereumAddress
   );
-  //   console.log("\n\nGenerated Inputs:", circuitInputs, "\n\n");
   const headerString = charArrayToString(circuitInputs.emailHeader);
-  // console.log("Header:", headerString);
   const from = "from:";
   console.log("body hash index:", circuitInputs.bodyHashIndex);
   fs.writeFileSync(

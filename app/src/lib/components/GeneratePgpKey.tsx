@@ -9,9 +9,6 @@ type GeneratePgpKeyProps = {
 };
 
 const GeneratePgpKey = ({ listingId, keys, setKeys }: GeneratePgpKeyProps) => {
-  // const pgpKeyPair = localStorage.getItem("pgpKeyPair");
-
-  // Retrieve existing key pair map or initialize an empty object
   let pgpKeyPairMap = JSON.parse(localStorage.getItem("pgpKeyPairMap") || "{}");
   const account = useAccount();
 
@@ -40,9 +37,8 @@ const GeneratePgpKey = ({ listingId, keys, setKeys }: GeneratePgpKeyProps) => {
 
       console.log("Setting keys from generated key pair");
 
-      // Create a new map with the existing pairs AND the new one
       const updatedPgpKeyPairMap = {
-        ...pgpKeyPairMap, // Spread existing key pairs
+        ...pgpKeyPairMap,
         [listingId]: { privateKey, publicKey },
       };
 
@@ -51,7 +47,7 @@ const GeneratePgpKey = ({ listingId, keys, setKeys }: GeneratePgpKeyProps) => {
       localStorage.setItem(
         "pgpKeyPairMap",
         JSON.stringify(updatedPgpKeyPairMap)
-      ); // Store entire map
+      );
 
       setKeys({ privateKey, publicKey });
     }

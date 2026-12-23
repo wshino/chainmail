@@ -9,7 +9,6 @@ import { useEffect, useState } from "react";
 
 const CreateEmailListing = () => {
   const account = useAccount();
-  //Look for localStorage proof
   const storedProof = localStorage.getItem("proof");
 
   const [proof, setProof] = useState<Proof | undefined>(

@@ -8,7 +8,6 @@ function canonicalizeBody(body: string, bodyCanon: string) {
       .split("\r\n")
       .map((line) => line.replace(/\s+$/, "").replace(/\s+/g, " "))
       .join("\r\n");
-    // Ensure the body ends with CRLF
     if (!body.endsWith("\r\n")) body += "\r\n";
   }
   return body;
@@ -40,7 +39,7 @@ export async function verifyEmailBodyHash(
         // Remove one trailing newline at a time
         const trimmedBody = rawBody.replace(/\r?\n$/, "");
         if (trimmedBody === rawBody) {
-          break; // No more newlines to remove, exit the loop
+          break;
         }
         rawBody = trimmedBody;
       }

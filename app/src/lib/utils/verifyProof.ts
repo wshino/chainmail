@@ -5,7 +5,6 @@ export async function verifyProof(proof: Proof) {
   try {
     const verificationKeyUrl = "/chainmail.vkey.json";
 
-    // Convert public signals and proof components to string arrays
     const publicSignals = proof.pubSignals.map((signal) => signal.toString());
 
     const proofToVerify = {
@@ -16,12 +15,9 @@ export async function verifyProof(proof: Proof) {
       curve: "bn128",
     };
 
-    // console.log("Proof to verify:", proofToVerify);
-
     const response = await downloadWithRetries(verificationKeyUrl, 3);
     const verificationKey = await response.json();
 
-    // Verify the proof
     const isValid = await snarkjs.groth16.verify(
       verificationKey,
       publicSignals,

@@ -19,8 +19,10 @@ export type IMailSaleCircuitInputs = {
 type InputGenerationArgs = {
   ignoreBodyHashCheck?: boolean;
   shaPrecomputeSelector?: string;
-  maxHeadersLength?: number; // Max length of the email header including padding
-  maxBodyLength?: number; // Max length of the email body after shaPrecomputeSelector including padding
+  // Max length of the email header including padding
+  maxHeadersLength?: number;
+  // Max length of the email body after shaPrecomputeSelector including padding
+  maxBodyLength?: number;
 };
 
 function charArrayToString(charArray: readonly string[]) {
@@ -45,7 +47,6 @@ export async function genRawInputs(
 ): Promise<IMailSaleCircuitInputs> {
   const emailVerifierInputs = await generateEmailVerifierInputs(email);
 
-  //Get the from email index
   const fromIndex = charArrayToString(emailVerifierInputs.emailHeader).indexOf(
     "from:"
   );
@@ -59,7 +60,6 @@ export async function genRawInputs(
 
   console.log("Body Hash Index:", bodyHashIndex);
 
-  //Log from the body hash index
   console.log(
     charArrayToString(emailVerifierInputs.emailHeader).slice(
       bodyHashIndex,

@@ -61,19 +61,16 @@ const AddListing = ({ proof, emailBody }: AddListingProps) => {
     if (isConfirmed) {
       console.log("Transaction confirmed");
 
-      // Retrieve existing data or initialize an empty object
       let emailBodyMap = JSON.parse(
         localStorage.getItem("emailBodyMap") || "{}"
       );
 
       const listingId = chainmail?.ownersListings?.slice(-1)[0].id.toString();
 
-      // Update or add the email body for the current listing ID
       emailBodyMap[listingId!] = emailBody;
 
       console.log(`Email body map: ${emailBodyMap}`);
 
-      // Store the updated map in localStorage
       localStorage.setItem("emailBodyMap", JSON.stringify(emailBodyMap));
     } else if (isError) {
       console.log("Error", isError);
