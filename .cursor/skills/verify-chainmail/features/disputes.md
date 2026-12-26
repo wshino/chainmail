@@ -7,11 +7,7 @@
 
 Open `http://127.0.0.1:5199/disputes` with a connected wallet that has listings in dispute.
 
-## Driving it with curl
-
-```bash
-curl -fsS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:5199/disputes
-```
+## Driving it
 
 The route returns the SPA shell. Reading dispute data needs a deployed contract and wallet.
 
