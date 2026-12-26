@@ -35,7 +35,6 @@ const ViewOrder = () => {
   const openDispute = async () => {
     if (!listing) return;
 
-    //convert the pgpPrivateKey to hex
     const pgpPrivateKeyHex = convertStringToHex(pgpPrivateKey);
 
     console.log(`Disputing listing ${listing.id}`);
@@ -79,7 +78,7 @@ const ViewOrder = () => {
   }, [isConfirmed]);
 
   return (
-    listing && ( // If listing is not undefined
+    listing && (
       <div>
         <ListingInformation listing={listing} />
         {listing.status === 2 ? (
@@ -104,7 +103,6 @@ const ViewOrder = () => {
             </button>
           </div>
         ) : null}{" "}
-        {/* Show nothing for statuses 0, 1, and 3 */}
         <Dialog
           open={isOpen}
           onClose={() => setIsOpen(false)}

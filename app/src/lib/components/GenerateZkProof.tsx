@@ -25,7 +25,6 @@ const GenerateZkProof = ({ setProof, setEmailBody }: GenerateZkProofProps) => {
     if (acceptedFiles.length === 1) {
       const file = acceptedFiles[0];
       if (file.type === "message/rfc822") {
-        // Check if it's an EML file
         const reader = new FileReader();
         reader.onload = (event) => {
           setRawEmail(event.target?.result as string);
@@ -46,9 +45,9 @@ const GenerateZkProof = ({ setProof, setEmailBody }: GenerateZkProofProps) => {
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop,
     accept: {
-      "message/rfc822": [".eml"], // Accept only EML files
+      "message/rfc822": [".eml"],
     },
-    maxFiles: 1, // Only allow one file to be uploaded
+    maxFiles: 1,
   });
 
   const verifyTheHash = async () => {
@@ -66,7 +65,6 @@ const GenerateZkProof = ({ setProof, setEmailBody }: GenerateZkProofProps) => {
 
   const generateProof = async () => {
     try {
-      //Ensure we can verify the hash
       await verifyTheHash();
 
       setGenerating(true);
@@ -114,7 +112,7 @@ const GenerateZkProof = ({ setProof, setEmailBody }: GenerateZkProofProps) => {
         {...getRootProps()}
         className={`dropzone ${isDragActive ? "active" : ""} ${
           fileSelected ? "file-selected" : ""
-        } h-56 resize-none flex-grow text-sm border rounded-lg border-dashed border-primary1 p-2 bg-background1 flex flex-col items-center justify-center`} // Combined styling classes
+        } h-56 resize-none flex-grow text-sm border rounded-lg border-dashed border-primary1 p-2 bg-background1 flex flex-col items-center justify-center`}
       >
         <input {...getInputProps()} />
         {fileSelected ? (

@@ -15,7 +15,7 @@ const ViewDispute = () => {
   const chainmail = useChainmail();
   const account = useAccount();
   const listing = useListingById(chainmail?.activeListings, params.id);
-  const [voteStatus, setVoteStatus] = useState<boolean>(false); // [1
+  const [voteStatus, setVoteStatus] = useState<boolean>(false);
   const [dispute, setDispute] = useState<DisputeData>({
     listingId: BigInt(0),
     buyersSecretPgpKey: "" as `0x${string}`,
@@ -67,12 +67,12 @@ const ViewDispute = () => {
   useEffect(() => {
     if (disputeResponse) {
       setDispute(disputeResponse[0].result as DisputeData);
-      setVoteStatus(disputeResponse[1].result as boolean); // [2
+      setVoteStatus(disputeResponse[1].result as boolean);
     }
   }, [disputeResponse, disputeLoading, disputeError]);
 
   return (
-    listing && ( // If listing is not undefined
+    listing && (
       <div className="max-w-7xl mx-auto">
         <ListingInformation listing={listing} />
         <DisputeInformation listing={listing} dispute={dispute} />

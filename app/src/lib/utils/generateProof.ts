@@ -35,7 +35,6 @@ export async function downloadProofFiles(
 ) {
   const filePromises = [];
   for (const c of zkeySuffix) {
-    // const targzFilename = `${circuitName}.zkey${c}${zkeyExtension}`;
     const targzFilename = `${circuitName}.zkey${c}`;
     const item = await localforage.getItem(`${circuitName}.zkey${c}`);
     if (item) {

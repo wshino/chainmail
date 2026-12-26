@@ -28,7 +28,6 @@ const FulfilOrder = ({ listing }: FulfilOrderProps) => {
     if (storedEmailBody) {
       setEmailBody(storedEmailBody);
     } else {
-      // Optionally show a message if no email body is found for the listing
       console.warn(
         "No email body found in localStorage for listing:",
         listingIdString

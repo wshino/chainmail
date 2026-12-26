@@ -17,7 +17,6 @@ const MyListings = () => {
   useEffect(() => {
     console.log(chainmail?.activeListings);
 
-    // Filter active listings by status and owner
     const activeListings = chainmail?.activeListings?.filter(
       (listing) => listing.status === 0 && listing.owner === account?.address
     );
@@ -26,7 +25,6 @@ const MyListings = () => {
       setActiveListings(activeListings);
     }
 
-    // Filter pending listings by status and owner
     const pendingListings = chainmail?.activeListings?.filter(
       (listing) => listing.status === 1 && listing.owner === account?.address
     );
@@ -35,7 +33,6 @@ const MyListings = () => {
       setPendingListings(pendingListings);
     }
 
-    // Filter completed listings by status and owner
     const completedListings = chainmail?.activeListings?.filter(
       (listing) =>
         (listing.status === 2 || listing.status === 3) &&

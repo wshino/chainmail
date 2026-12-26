@@ -11,15 +11,6 @@ const DisputeCountdown: React.FC<CountdownTimerProps> = ({ createdAt }) => {
 
   const targetDate = (Number(createdAt) + Number(disputeDuration)) * 1000;
 
-  //Lets simulate a target date
-  //   const targetDate = new Date();
-  //   targetDate.setSeconds(targetDate.getSeconds() + 5000);
-  //   console.log("targetDate", targetDate);
-
-  //   console.log("targetDate", targetDate);
-  //   console.log("listingTimeLimit", Number(listingTimeLimit));
-  //   console.log("createdAt", Number(createdAt));
-
   console.log("targetDate", new Date(targetDate));
 
   if (!disputeDuration) {
