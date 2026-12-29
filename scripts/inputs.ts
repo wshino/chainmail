@@ -30,8 +30,8 @@ type InputGenerationArgs = {
   maxBodyLength?: number;
 };
 
-function charArrayToString(charArray: any) {
-  return String.fromCharCode(...charArray);
+function charArrayToString(charArray: readonly string[]) {
+  return charArray.map((char) => String.fromCharCode(Number(char))).join("");
 }
 
 export async function generateEmailVerifierInputs(
