@@ -1,13 +1,16 @@
 import fs from "node:fs";
 import path from "node:path";
-import { appSourceFiles } from "../lib/app-src.mjs";
+import { appSourceFiles, listFiles } from "../lib/app-src.mjs";
 
 const suppressionRe =
   /(@ts-ignore|@ts-expect-error|@ts-nocheck|eslint-disable(?:-next-line|-line)?)\b/;
 const anyRe = /(?::\s*any\b|\bas\s+any\b|<any>|\bany\s*\[\s*\])/;
 
 export function check(root) {
-  const files = appSourceFiles(root);
+  const files = [
+    ...appSourceFiles(root),
+    ...listFiles(path.join(root, "scripts"), /\.(ts|tsx)$/),
+  ].sort();
   const today = new Date().toISOString().slice(0, 10);
   const findings = [];
 
@@ -49,6 +52,6 @@ export function check(root) {
     pass: findings.length === 0,
     summary: `PASS: ${files.length} files scanned, no bare suppressions or explicit any`,
     findings,
-    failure: `FAIL: ${findings.length} type escape(s) in app/src.`,
+    failure: `FAIL: ${findings.length} type escape(s) in app/src and scripts.`,
   };
 }
