@@ -10,7 +10,7 @@ type DisputeInformationProps = {
   dispute: DisputeData;
 };
 
-const DecryptEmailBody = ({ listing, dispute }: DisputeInformationProps) => {
+const DisputeInformation = ({ listing, dispute }: DisputeInformationProps) => {
   const [decryptedEmailBody, setDecryptedEmailBody] = useState<string>("");
   const [bodyHash, setBodyHash] = useState<string>("");
 
@@ -123,4 +123,4 @@ const DecryptEmailBody = ({ listing, dispute }: DisputeInformationProps) => {
   );
 };
 
-export default DecryptEmailBody;
+export default DisputeInformation;

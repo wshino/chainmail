@@ -5,7 +5,7 @@ import { formatEther } from "viem";
 import { ListingTable, ListingStatusBadge } from "@/lib/components";
 import { useNavigate } from "react-router-dom";
 
-const MyListingOrders = () => {
+const ListingDisputes = () => {
   const account = useAccount();
   const navigate = useNavigate();
   const chainmail = useChainmail();
@@ -71,4 +71,4 @@ const MyListingOrders = () => {
   );
 };
 
-export default MyListingOrders;
+export default ListingDisputes;
