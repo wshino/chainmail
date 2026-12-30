@@ -2,7 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { listFiles } from "../lib/app-src.mjs";
 
-const scannerRe = /\breaddirSync\b|\bfunction\s+walk\b|\bconst\s+walk\b/;
+const scannerRe =
+  /\breaddirSync\b|\bfunction\s+walk\b|\bconst\s+walk\b|["']ls-files["']/;
 
 export function check(root) {
   const files = listFiles(path.join(root, "scripts"), /\.mjs$/);
